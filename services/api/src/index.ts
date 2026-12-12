@@ -26,10 +26,10 @@ function cookieValue(header:string|null,name:string){
   return null;
 }
 function setCookie(c:any,name:string,value:string,maxAge:number,path="/"){
-  c.header("Set-Cookie",`${name}=${value}; Path=${path}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=None`,{append:true});
+  c.header("Set-Cookie",`${name}=${value}; Path=${path}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`,{append:true});
 }
 function clearCookie(c:any,name:string,path="/"){
-  c.header("Set-Cookie",`${name}=; Path=${path}; Max-Age=0; HttpOnly; Secure; SameSite=None`,{append:true});
+  c.header("Set-Cookie",`${name}=; Path=${path}; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,{append:true});
 }
 function randomToken(bytes=32){
   const data=crypto.getRandomValues(new Uint8Array(bytes));
@@ -39,7 +39,7 @@ async function sha256(value:string){
   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
   return [...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,"0")).join("");
 }
-function callbackUrl(provider:Provider){return `${API_BASE}/api/auth/${provider}/callback`;}
+function callbackUrl(provider:Provider){return `https://pengusnake.pages.dev/api/auth/${provider}/callback`;}
 function providerReady(env:Env,provider:Provider){
   return provider==="google"?Boolean(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET):Boolean(env.GITHUB_CLIENT_ID&&env.GITHUB_CLIENT_SECRET);
 }
