@@ -8,3 +8,8 @@
 .oauth-button{width:100%;height:38px;border-radius:7px;margin:5px 0;border:1px solid #3a4b59;background:#101923;color:#e4ebf3;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
 .oauth-button svg{width:16px}.oauth-button.google{background:#f5f7fa;color:#27313d;border:0}
 .actions button{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+
+/* Keep registration reachable on tablet and mobile; header links target #join. */
+.join{scroll-margin-top:90px}
+@media(max-width:1050px){.right{display:flex;grid-column:2}}
+@media(max-width:680px){.right{display:flex;margin-top:18px}}
