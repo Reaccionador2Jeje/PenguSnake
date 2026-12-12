@@ -1,0 +1,11 @@
+import {Hono} from "hono";
+import {cors} from "hono/cors";
+type Env={APP_ORIGIN:string;GOOGLE_CLIENT_ID?:string;GITHUB_CLIENT_ID?:string};
+const app=new Hono<{Bindings:Env}>();
+app.use("*",async(c,next)=>cors({origin:c.env.APP_ORIGIN,credentials:true,allowMethods:["GET","POST","OPTIONS"],allowHeaders:["Content-Type"]})(c,next));
+app.get("/api/health",c=>c.json({name:"PenguSnake API",status:"ok",version:"0.1.0"}));
+app.get("/api/auth/providers",c=>c.json({google:Boolean(c.env.GOOGLE_CLIENT_ID),github:Boolean(c.env.GITHUB_CLIENT_ID),guest:true}));
+app.get("/api/feed",c=>c.json({mode:c.req.query("mode")==="latest"?"latest":"for-you",posts:[],notice:"Database integration pending"}));
+app.notFound(c=>c.json({error:"Not found"},404));
+app.onError((error,c)=>{console.error("PenguSnake API error",error);return c.json({error:"Internal server error"},500)});
+export default app;
