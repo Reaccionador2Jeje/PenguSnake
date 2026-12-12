@@ -1,23 +1,45 @@
-# PenguSnake
+# PenguSnake 🐧🐍
 
-**La red social oficial de AtDev para amantes y fans de la tecnología y el desarrollo de software.**
+**Code. Connect. Create.** — La comunidad tecnológica de AtDev Dev.
 
-PenguSnake nace como un espacio para compartir ideas, proyectos, conocimientos y conversaciones sobre tecnología, programación y creación de software.
+Un espacio amigable para amantes de Linux, programadores, makers, colaboradores del software libre y personas curiosas por la tecnología.
 
-## Visión
+## Decisiones de producto
 
-Construir una comunidad abierta y acogedora donde personas de distintos niveles puedan descubrir proyectos, aprender unas de otras y conectar por su interés en la tecnología.
+- Registro público mediante Google y GitHub OAuth.
+- Modo invitado para explorar publicaciones y comunidades públicas.
+- Dos feeds: personalizado ("Para ti") y cronológico ("Recientes").
+- Perfiles propios de PenguSnake, independientes de AtDev Accounts.
+- Cultura hacker amistosa, herramientas para desarrolladores y comunidad juvenil.
+- Privacidad, accesibilidad, moderación y seguridad desde el inicio.
 
-## Estado del proyecto
+## Arquitectura inicial
 
-Este repositorio es el punto de partida de PenguSnake. La plataforma y sus funciones todavía están por definirse e implementarse; por ahora, esta descripción expresa la visión inicial del proyecto, no funcionalidades ya disponibles.
+- `apps/web`: React + TypeScript + Vite (PWA).
+- `services/api`: Cloudflare Workers + Hono.
+- `packages/shared`: contratos TypeScript compartidos.
+- PostgreSQL (Neon): usuarios, publicaciones, relaciones y comunidades.
+- Almacenamiento de objetos compatible con Tigris para medios.
 
-## Dirección inicial
+## OAuth
 
-- Comunidad centrada en tecnología y desarrollo de software.
-- Espacio para compartir proyectos, ideas y aprendizajes.
-- Identidad y experiencia propias de AtDev.
+Las credenciales se configuran como secretos de despliegue; nunca se suben al repositorio:
 
-## Acerca de AtDev
+- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+- `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`
+- `DATABASE_URL`, `SESSION_SECRET`
 
-AtDev es una organización unipersonal que desarrolla productos de software para el público.
+Los callback URLs dependen del dominio de despliegue y deben registrarse en las consolas de Google y GitHub.
+
+## Desarrollo
+
+Requiere Node.js 20+ y npm.
+
+```sh
+npm install
+npm run dev
+```
+
+## Estado
+
+Desarrollo temprano. Este primer hito prepara la aplicación web, la API y los contratos compartidos. El inicio de sesión real se habilitará después de configurar las aplicaciones OAuth y las migraciones de base de datos. No se deben presentar botones de autenticación como funcionales hasta completar esa configuración.
