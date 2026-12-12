@@ -13,7 +13,6 @@ type Env={
 type AuthUser={id:string;username:string;displayName:string;avatarUrl:string|null;bio:string|null};
 type Provider="google"|"github";
 const app=new Hono<{Bindings:Env}>();
-const API_BASE="https://pengusnake-api.cristopheriguaran-7.workers.dev";
 const SESSION_COOKIE="pengusnake_session";
 const SESSION_TTL=60*60*24*30;
 
