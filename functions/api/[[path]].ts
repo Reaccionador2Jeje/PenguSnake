@@ -18,6 +18,13 @@ export async function onRequest(context: { request: Request }): Promise<Response
   responseHeaders.delete("access-control-allow-origin");
   responseHeaders.delete("access-control-allow-credentials");
 
+  // Preserve each Set-Cookie header separately. OAuth callback responses can
+  // clear the state cookie and create the session cookie in the same response.
+  const cookieHeaders = (upstream.headers as Headers & { getSetCookie?: () => string[] }).getSetCookie?.()
+    ?? (upstream.headers.get("set-cookie") ? [upstream.headers.get("set-cookie")!] : []);
+  responseHeaders.delete("set-cookie");
+  for (const cookie of cookieHeaders) responseHeaders.append("Set-Cookie", cookie);
+
   return new Response(upstream.body, {
     status: upstream.status,
     statusText: upstream.statusText,
