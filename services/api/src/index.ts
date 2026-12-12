@@ -54,7 +54,7 @@ app.get("/api/feed",async c=>{
 
   try{
     const sql=neon(c.env.DATABASE_URL);
-    const rows=await sql\`
+    const rows=await sql`
       SELECT
         p.id::text AS id,
         p.body AS body,
@@ -73,15 +73,15 @@ app.get("/api/feed",async c=>{
       INNER JOIN users u ON u.id=p.user_id
       WHERE p.visibility='public'
       ORDER BY
-        CASE WHEN \${mode}='latest'
+        CASE WHEN ${mode}='latest'
           THEN EXTRACT(EPOCH FROM p.created_at)
           ELSE
             (SELECT COUNT(*) FROM post_likes pl2 WHERE pl2.post_id=p.id)*1000
             + (SELECT COUNT(*) FROM comments cm2 WHERE cm2.post_id=p.id)*500
             + EXTRACT(EPOCH FROM p.created_at)/100000
         END DESC
-      LIMIT \${limit}
-    \` as FeedRow[];
+      LIMIT ${limit}
+    ` as FeedRow[];
 
     return c.json({mode,posts:rows});
   }catch(error){
