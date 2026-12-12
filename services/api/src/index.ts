@@ -181,7 +181,8 @@ app.get("/api/auth/:provider/callback",async c=>{
 
 app.get("/api/auth/me",async c=>{
   const token=cookieValue(c.req.header("Cookie")??null,SESSION_COOKIE);
-  if(!token||!c.env.DATABASE_URL)return c.json({user:null});
+  if(!token)return c.json({user:null,reason:"missing_session_cookie"});
+  if(!c.env.DATABASE_URL)return c.json({user:null,reason:"database_unavailable"});
   try{
     const hash=await sha256(token),sql=neon(c.env.DATABASE_URL);
     const rows=await sql`
@@ -189,10 +190,10 @@ app.get("/api/auth/me",async c=>{
       FROM sessions s JOIN users u ON u.id=s.user_id
       WHERE s.token_hash=${hash} AND s.expires_at>NOW() LIMIT 1
     ` as AuthUser[];
-    return c.json({user:rows[0]||null});
+    return c.json({user:rows[0]||null,reason:rows[0]?null:"session_not_found"});
   }catch(error){
     console.error("PenguSnake session lookup failed",error);
-    return c.json({user:null},500);
+    return c.json({user:null,reason:"session_lookup_failed"},500);
   }
 });
 
