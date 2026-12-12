@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from "react";
-import {Code2,Compass,Flame,Github,Heart,Home,MessageCircle,Plus,Search,ShieldCheck,Users,Zap,RefreshCw,LogOut,UserCircle} from "lucide-react";
+import {Code2,Compass,Flame,Github,Heart,Home,MessageCircle,Plus,Search,ShieldCheck,Users,Zap,RefreshCw,LogOut} from "lucide-react";
 import type {PublicPost,FeedMode} from "@pengusnake/shared";
 const API_URL="https://pengusnake-api.cristopheriguaran-7.workers.dev";
 type AuthUser={id:string;username:string;displayName:string;avatarUrl:string|null;bio:string|null};
