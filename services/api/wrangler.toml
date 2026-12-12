@@ -3,4 +3,4 @@ main = "src/index.ts"
 compatibility_date = "2025-01-15"
 
 [vars]
-APP_ORIGIN = "http://localhost:5173"
+APP_ORIGIN = "https://pengusnake.pages.dev"
